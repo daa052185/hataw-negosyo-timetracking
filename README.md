@@ -134,6 +134,7 @@ It does not perform foreign exchange conversion.
 - SVG
 - GitHub Pages
 - Google Fonts
+- CodePen
 
 ## Project Structure
 
