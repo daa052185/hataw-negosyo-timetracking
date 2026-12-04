@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hataw Negosyo is a free employee time tracking and workforce management tool by Aquino Business Solutions.">
+  <meta name="theme-color" content="#123e32">
+
+  <title>Hataw Negosyo | Free Time Tracking Tool</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <aside class="sidebar">
+
+    <div class="brand">
+
+      <svg class="logo" viewBox="0 0 48 48"
+           xmlns="http://www.w3.org/2000/svg"
+           role="img"
+           aria-label="Aquino Business Solutions prosperity emblem">
+
+        <rect width="48" height="48" rx="9" fill="#123e32"/>
+
+        <path d="M24 5L43 24 24 43 5 24Z
+                 M24 12L36 24 24 36 12 24Z
+                 M17 17H31V31H17Z
+                 M24 17V31
+                 M17 24H31"
+              fill="none"
+              stroke="#d8bd80"
+              stroke-width="1.7"/>
+      </svg>
+
+      <div>
+        <h1>Hataw Negosyo</h1>
+        <div class="brand-subtitle">Free Time Tracking Tool</div>
+        <small>AQUINO BUSINESS SOLUTIONS</small>
+      </div>
+
+    </div>
+
+    <div class="nav-label" data-i18n="workspace">WORKSPACE</div>
+
+    <nav aria-label="Main navigation">
+
+      <button class="nav-button active" data-page="dashboard">
+        <span>▦</span>
+        <span data-i18n="dashboard">Dashboard</span>
+      </button>
+
+      <button class="nav-button" data-page="clock">
+        <span>◷</span>
+        <span data-i18n="timeClock">Time Clock</span>
+      </button>
+
+      <button class="nav-button" data-page="employees">
+        <span>♙</span>
+        <span data-i18n="employees">Employees</span>
+      </button>
+
+      <button class="nav-button" data-page="reports">
+        <span>▤</span>
+        <span data-i18n="reports">Reports</span>
+      </button>
+
+      <button class="nav-button" data-page="settings">
+        <span>⚙</span>
+        <span data-i18n="settings">Settings</span>
+      </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="free-label">
+        <span class="status-dot"></span>
+        <span data-i18n="free">Free to use</span>
+      </div>
+
+      <p>Empowering small businesses through accessible technology.</p>
+      <small>© 2026 Aquino Business Solutions</small>
+    </div>
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+
+      <div>
+        <small data-i18n="workforce">FREE TIME TRACKING TOOL</small>
+        <h2 id="businessTitle">My Business</h2>
+      </div>
+
+      <div class="topbar-right">
+
+        <select id="languageSelect" aria-label="Language">
+          <option value="en">English</option>
+          <option value="fil">Filipino</option>
+          <option value="es">Español</option>
+          <option value="zh">简体中文</option>
+        </select>
+
+        <div class="date-display">
+          <strong id="headerTime"></strong>
+          <small id="headerDate"></small>
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="page active">
+
+      <div class="hero">
+
+        <div>
+          <div class="eyebrow">HATAW NEGOSYO · FREE TIME TRACKING TOOL</div>
+
+          <h2 data-i18n="heroTitle">Every hour counts.</h2>
+
+          <p data-i18n="heroText">
+            Simplify attendance, understand labor costs,
+            and focus on growing your business.
+          </p>
+
+          <button class="gold-button" data-go="clock"
+                  data-i18n="openClock">
+            Open Time Clock
+          </button>
+        </div>
+
+        <svg class="hero-emblem" viewBox="0 0 48 48"
+             aria-hidden="true">
+
+          <path d="M24 5L43 24 24 43 5 24Z
+                   M24 12L36 24 24 36 12 24Z
+                   M17 17H31V31H17Z
+                   M24 17V31 M17 24H31"
+                fill="none"
+                stroke="#d8bd80"
+                stroke-width="0.7"/>
+        </svg>
+
+      </div>
+
+      <div class="section-heading">
+        <h2 data-i18n="overview">Workforce Overview</h2>
+        <small data-i18n="currentWeek">Current workweek</small>
+      </div>
+
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <small data-i18n="totalEmployees">Total Employees</small>
+          <strong id="totalEmployees">0</strong>
+          <span data-i18n="activeStaff">Active staff</span>
+        </article>
+
+        <article class="stat-card">
+          <small data-i18n="clockedIn">Clocked In</small>
+          <strong id="activeEmployees">0</strong>
+          <span data-i18n="workingNow">Currently clocked in</span>
+        </article>
+
+        <article class="stat-card">
+          <small data-i18n="hoursWorked">Hours Worked</small>
+          <strong id="weekHours">0.00</strong>
+          <span data-i18n="currentWeek">Current workweek</span>
+        </article>
+
+        <article class="stat-card">
+          <small data-i18n="laborCost">Estimated Labor Cost</small>
+          <strong id="weekCost">$0.00</strong>
+          <span data-i18n="grossWages">Estimated gross wages</span>
+        </article>
+
+      </div>
+
+      <div class="panel">
+        <h3 data-i18n="liveAttendance">Live Attendance</h3>
+        <div id="attendanceList"></div>
+      </div>
+
+      <div class="panel">
+        <h3 data-i18n="recentActivity">Recent Activity</h3>
+        <div id="activityList"></div>
+      </div>
+
+    </section>
+
+    <!-- TIME CLOCK -->
+
+    <section id="clock" class="page">
+
+      <div class="section-heading">
+        <h2 data-i18n="timeClock">Time Clock</h2>
+      </div>
+
+      <div class="clock-panel panel">
+
+        <div class="eyebrow" data-i18n="employeeClock">
+          EMPLOYEE TIME CLOCK
+        </div>
+
+        <div id="liveClock" class="live-clock">00:00:00</div>
+        <p id="liveDate"></p>
+
+        <label for="clockEmployee" data-i18n="selectEmployee">
+          Select Employee
+        </label>
+
+        <select id="clockEmployee"></select>
+
+        <div id="clockStatus" class="clock-status"
+             aria-live="polite"></div>
+
+        <div class="clock-actions">
+
+          <button id="clockInButton" class="primary"
+                  data-i18n="clockIn">Clock In</button>
+
+          <button id="clockOutButton" class="danger"
+                  data-i18n="clockOut">Clock Out</button>
+
+          <button id="breakButton" class="secondary"
+                  data-i18n="startBreak">Start Break</button>
+
+          <button id="endBreakButton" class="secondary"
+                  data-i18n="endBreak">End Break</button>
+
+        </div>
+
+      </div>
+
+      <div class="panel">
+        <h3 data-i18n="liveAttendance">Live Attendance</h3>
+        <div id="clockAttendance"></div>
+      </div>
+
+    </section>
+
+    <!-- EMPLOYEES -->
+
+    <section id="employees" class="page">
+
+      <div class="section-heading">
+        <h2 data-i18n="employees">Employees</h2>
+      </div>
+
+      <div class="panel">
+
+        <h3 data-i18n="employeeDetails">Employee Details</h3>
+
+        <form id="employeeForm">
+
+          <input type="hidden" id="employeeId">
+
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="firstName" data-i18n="firstName">First Name</label>
+              <input id="firstName" required maxlength="80">
+            </div>
+
+            <div class="field">
+              <label for="lastName" data-i18n="lastName">Last Name</label>
+              <input id="lastName" required maxlength="80">
+            </div>
+
+            <div class="field">
+              <label for="position" data-i18n="position">Position</label>
+              <input id="position" maxlength="100">
+            </div>
+
+            <div class="field">
+              <label for="hourlyWage" data-i18n="hourlyWage">Hourly Wage</label>
+              <input id="hourlyWage" type="number"
+                     min="0" max="1000000" step="0.01" required>
+            </div>
+
+          </div>
+
+          <div class="button-row">
+
+            <button type="submit" class="primary"
+                    data-i18n="saveEmployee">Save Employee</button>
+
+            <button type="button" id="clearEmployee"
+                    class="secondary" data-i18n="clear">Clear</button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+      <div class="panel">
+
+        <h3 data-i18n="directory">Employee Directory</h3>
+
+        <div class="table-wrap">
+
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="name">Name</th>
+                <th data-i18n="position">Position</th>
+                <th data-i18n="hourlyWage">Hourly Wage</th>
+                <th data-i18n="status">Status</th>
+                <th data-i18n="actions">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="employeeTable"></tbody>
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- REPORTS -->
+
+    <section id="reports" class="page">
+
+      <div class="section-heading">
+        <h2 data-i18n="reports">Reports</h2>
+      </div>
+
+      <div class="panel no-print">
+
+        <div class="form-grid">
+
+          <div class="field">
+            <label for="reportStart" data-i18n="startDate">Start Date</label>
+            <input type="date" id="reportStart">
+          </div>
+
+          <div class="field">
+            <label for="reportEnd" data-i18n="endDate">End Date</label>
+            <input type="date" id="reportEnd">
+          </div>
+
+          <div class="field">
+            <label for="reportEmployee" data-i18n="employees">Employees</label>
+            <select id="reportEmployee"></select>
+          </div>
+
+        </div>
+
+        <div class="button-row">
+
+          <button id="generateReport" class="primary"
+                  data-i18n="generateReport">Generate Report</button>
+
+          <button id="exportCSV" class="secondary"
+                  data-i18n="exportCSV">Export CSV</button>
+
+          <button id="printReport" class="secondary"
+                  data-i18n="print">Print Report</button>
+
+        </div>
+
+      </div>
+
+      <div class="panel">
+
+        <h3 data-i18n="laborSummary">Labor Cost Summary</h3>
+        <p id="reportPeriod" class="muted"></p>
+
+        <div class="stats-grid">
+
+          <article class="stat-card">
+            <small data-i18n="regularHours">Regular Hours</small>
+            <strong id="reportRegular">0.00</strong>
+          </article>
+
+          <article class="stat-card">
+            <small data-i18n="overtimeHours">Overtime Hours</small>
+            <strong id="reportOvertime">0.00</strong>
+          </article>
+
+          <article class="stat-card">
+            <small data-i18n="hoursWorked">Hours Worked</small>
+            <strong id="reportTotal">0.00</strong>
+          </article>
+
+          <article class="stat-card">
+            <small data-i18n="grossWages">Estimated Gross Wages</small>
+            <strong id="reportWages">$0.00</strong>
+          </article>
+
+        </div>
+
+        <div class="table-wrap">
+
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="name">Name</th>
+                <th data-i18n="regularHours">Regular Hours</th>
+                <th data-i18n="overtimeHours">Overtime Hours</th>
+                <th data-i18n="hoursWorked">Hours Worked</th>
+                <th data-i18n="grossWages">Gross Wages</th>
+              </tr>
+            </thead>
+
+            <tbody id="reportTable"></tbody>
+          </table>
+
+        </div>
+
+      </div>
+
+      <div class="panel">
+
+        <h3 data-i18n="timesheets">Timesheets</h3>
+
+        <p class="muted" data-i18n="reportNotice">
+          Detailed rows show complete shifts. Summary totals
+          include only hours within the selected date range.
+        </p>
+
+        <div class="table-wrap">
+
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="name">Name</th>
+                <th data-i18n="clockIn">Clock In</th>
+                <th data-i18n="clockOut">Clock Out</th>
+                <th data-i18n="breakMinutes">Break Minutes</th>
+                <th data-i18n="hoursWorked">Hours Worked</th>
+                <th class="no-print" data-i18n="actions">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="timesheetTable"></tbody>
+          </table>
+
+        </div>
+
+      </div>
+
+      <div class="panel no-print">
+        <h3 data-i18n="correctionHistory">Correction History</h3>
+        <div id="auditList"></div>
+      </div>
+
+    </section>
+
+    <!-- SETTINGS -->
+
+    <section id="settings" class="page">
+
+      <div class="section-heading">
+        <h2 data-i18n="settings">Settings</h2>
+      </div>
+
+      <div class="panel">
+
+        <h3 data-i18n="businessSettings">Business Settings</h3>
+
+        <form id="settingsForm">
+
+          <div class="form-grid">
+
+            <div class="field">
+              <label for="businessName" data-i18n="businessName">
+                Business Name
+              </label>
+
+              <input id="businessName" required maxlength="100">
+            </div>
+
+            <div class="field">
+              <label for="currency" data-i18n="currency">Currency</label>
+
+              <select id="currency">
+                <option value="USD">USD - US Dollar</option>
+                <option value="PHP">PHP - Philippine Peso</option>
+                <option value="CAD">CAD - Canadian Dollar</option>
+                <option value="AUD">AUD - Australian Dollar</option>
+                <option value="GBP">GBP - British Pound</option>
+                <option value="EUR">EUR - Euro</option>
+                <option value="CNY">CNY - Chinese Yuan</option>
+                <option value="JPY">JPY - Japanese Yen</option>
+                <option value="SGD">SGD - Singapore Dollar</option>
+                <option value="HKD">HKD - Hong Kong Dollar</option>
+                <option value="MXN">MXN - Mexican Peso</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="weeklyLimit" data-i18n="weeklyLimit">
+                Weekly Overtime Threshold
+              </label>
+
+              <input id="weeklyLimit" type="number"
+                     min="1" max="168" step="0.5" required>
+            </div>
+
+            <div class="field">
+              <label for="dailyLimit" data-i18n="dailyLimit">
+                Daily Overtime Threshold (0 = Off)
+              </label>
+
+              <input id="dailyLimit" type="number"
+                     min="0" max="24" step="0.5" required>
+            </div>
+
+            <div class="field">
+              <label for="multiplier" data-i18n="multiplier">
+                Overtime Multiplier
+              </label>
+
+              <input id="multiplier" type="number"
+                     min="1" max="10" step="0.1" required>
+            </div>
+
+            <div class="field">
+              <label for="weekStart" data-i18n="weekStart">
+                Workweek Begins
+              </label>
+
+              <select id="weekStart">
+                <option value="1" data-i18n="monday">Monday</option>
+                <option value="0" data-i18n="sunday">Sunday</option>
+                <option value="2" data-i18n="tuesday">Tuesday</option>
+                <option value="3" data-i18n="wednesday">Wednesday</option>
+                <option value="4" data-i18n="thursday">Thursday</option>
+                <option value="5" data-i18n="friday">Friday</option>
+                <option value="6" data-i18n="saturday">Saturday</option>
+              </select>
+            </div>
+
+          </div>
+
+          <p class="notice" data-i18n="settingsNotice">
+            Overtime rules are configurable estimates.
+            Verify applicable employment laws before processing payroll.
+            Changing currency does not convert existing wages.
+          </p>
+
+          <button type="submit" class="primary"
+                  data-i18n="saveSettings">Save Settings</button>
+
+        </form>
+
+      </div>
+
+      <div class="panel">
+
+        <h3 data-i18n="backup">Data Backup and Recovery</h3>
+
+        <p class="muted" data-i18n="backupNotice">
+          Your data is stored in this browser. Download regular backups
+          to protect your employee records.
+        </p>
+
+        <div class="button-row">
+
+          <button id="backupButton" class="primary"
+                  data-i18n="downloadBackup">Download Backup</button>
+
+          <button id="restoreButton" class="secondary"
+                  data-i18n="restoreBackup">Restore Backup</button>
+
+          <input type="file" id="restoreFile"
+                 accept=".json,application/json" hidden>
+
+        </div>
+
+      </div>
+
+      <div class="panel">
+
+        <h3>About Hataw Negosyo</h3>
+
+        <p>
+          Hataw Negosyo is a free time tracking tool developed
+          under Aquino Business Solutions to empower small
+          businesses through accessible digital technology.
+        </p>
+
+        <p>
+          No subscription fees. No required account.
+          Practical technology for everyday business operations.
+        </p>
+
+        <p class="muted">
+          Local-first edition · Version 1.0
+        </p>
+
+      </div>
+
+    </section>
+
+    <footer>
+
+      <strong>Hataw Negosyo</strong>
+      <p class="footer-subtitle">Free Time Tracking Tool</p>
+      <p>Empowering Small Businesses. Every Hour Counts.</p>
+      <small>© 2026 Danilo Aquino | Aquino Business Solutions</small>
+
+    </footer>
+
+  </main>
+
+  <!-- TIMESHEET CORRECTION -->
+
+  <dialog id="editDialog">
+
+    <form id="correctionForm">
+
+      <h2 data-i18n="editTimesheet">Edit Timesheet</h2>
+
+      <input type="hidden" id="editShiftId">
+
+      <div class="field">
+        <label for="editIn" data-i18n="clockIn">Clock In</label>
+        <input type="datetime-local" id="editIn" step="1" required>
+      </div>
+
+      <div class="field">
+        <label for="editOut" data-i18n="clockOut">Clock Out</label>
+        <input type="datetime-local" id="editOut" step="1" required>
+      </div>
+
+      <div class="field">
+        <label for="editBreak" data-i18n="breakMinutes">Break Minutes</label>
+        <input type="number" id="editBreak"
+               min="0" step="0.01" required>
+      </div>
+
+      <div class="field">
+        <label for="editReason" data-i18n="reason">Reason for Correction</label>
+        <textarea id="editReason" required maxlength="500"></textarea>
+      </div>
+
+      <div class="button-row">
+
+        <button type="submit" class="primary"
+                data-i18n="save">Save</button>
+
+        <button type="button" id="cancelEdit" class="secondary"
+                data-i18n="cancel">Cancel</button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+</body>
+</html>
