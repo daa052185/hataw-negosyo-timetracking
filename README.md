@@ -11,7 +11,7 @@
 
 ## About the Project
 
-Hataw Negosyo is a free, browser-based employee
+Hataw Negosyo Timetracking is a free, browser-based employee
 time tracking and workforce management application
 designed to empower small business owners through
 accessible, practical, and innovative technology.
