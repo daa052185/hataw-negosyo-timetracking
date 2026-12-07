@@ -27,6 +27,39 @@
 html {
   scroll-behavior: smooth;
 }
+/* Hataw Negosyo Return Button */
+
+.topbar-right .hataw-return-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #123E32;
+    color: #ffffff;
+    border: 1px solid #D8BD80;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.topbar-right .hataw-return-btn:hover {
+    background: #146C50;
+    color: #ffffff;
+}
+
+.topbar-right .hataw-return-btn:focus-visible {
+    outline: 3px solid #D8BD80;
+    outline-offset: 3px;
+}
+
+@media (max-width: 768px) {
+    .topbar-right {
+        flex-wrap: wrap;
+    }
+}
 
 body {
   margin: 0;
